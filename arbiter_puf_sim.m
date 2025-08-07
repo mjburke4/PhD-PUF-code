@@ -1,8 +1,8 @@
 % === Simulated Arbiter PUF function ===
 function R = arbiter_puf_sim(C, N)
     persistent A;
-    if ischar(C)
-        C_vec = double(C(:)) - '0';
+    if ischar(C) || isstring(C)
+        C_vec = double(char(C(:))) - '0';
     else
         C_vec = double(C(:));
     end

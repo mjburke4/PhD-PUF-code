@@ -1,8 +1,12 @@
 
 function [tx_signal, rx_bits, success] = simulate_puf_cdma(C, bitstream, SNR_dB)
-     if nargin < 3
+    if nargin < 3
         SNR_dB = 20;
     end
+    if ischar(C) || isstring(C)
+        C = double(char(C)) - '0';
+    end
+    C = reshape(C, 1, []);
     chips_per_bit = 64;
     N_bits = length(bitstream);
     spreading_sequence = 2 * (mod(sum(C) + (1:chips_per_bit), 2) > 0.5) - 1;

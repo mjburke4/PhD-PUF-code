@@ -22,7 +22,7 @@ function run_farfrr_sweep_combined_snr()
             FRR_csk_trials = zeros(1, N_trials);
 
             for trial = 1:N_trials
-                challenge = randi([0 1], 1, 64);
+                challenge = char(randi([0 1], 1, 64) + '0');
                 bitstream = randi([0 1], 1, N_bits);
 
                 [~, ~, ~, FAR_cdma, FRR_cdma] = simulate_puf_cdma_with_farfrr(challenge, bitstream, SNR_dB, threshold);

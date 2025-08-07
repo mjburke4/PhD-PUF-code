@@ -4,6 +4,11 @@ function [tx_symbols, rx_bits, success, FAR, FRR] = simulate_puf_csk_with_farfrr
         threshold = 0.75;
     end
 
+    if ischar(C) || isstring(C)
+        C = double(char(C)) - '0';
+    end
+    C = reshape(C, 1, []);
+
     N_bits = log2(M);
     codebook = hadamard(M);
     codebook = codebook ./ sqrt(M);
