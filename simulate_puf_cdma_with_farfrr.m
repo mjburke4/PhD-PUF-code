@@ -4,6 +4,11 @@ function [tx_symbols, rx_bits, success, FAR, FRR] = simulate_puf_cdma_with_farfr
         threshold = 0.8;
     end
 
+    if ischar(C) || isstring(C)
+        C = double(char(C)) - '0';
+    end
+    C = reshape(C, 1, []);
+
     spreading_sequence = generate_cdma_sequence_from_puf(C);
     chips_per_bit = length(spreading_sequence);
 
@@ -45,6 +50,10 @@ function [tx_symbols, rx_bits, success, FAR, FRR] = simulate_puf_cdma_with_farfr
 end
 
 function seq = generate_cdma_sequence_from_puf(C)
+    if ischar(C) || isstring(C)
+        C = double(char(C)) - '0';
+    end
+    C = reshape(C, 1, []);
     rng(sum(C .* (1:length(C)))); % Seed from challenge
     seq = randi([0 1], 1, 64);
     seq = 2*seq - 1; % BPSK-style chip

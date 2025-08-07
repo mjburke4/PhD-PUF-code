@@ -18,7 +18,7 @@ function run_snr_sweep_mc()
         total_bits = 0;
 
         for t = 1:num_trials
-            challenge = randi([0, 1], 1, 64);  % 64-bit challenge
+            challenge = char(randi([0, 1], 1, 64) + '0');  % 64-bit challenge
             bitstream = randi([0, 1], 1, bitstream_len);
 
             % CSK

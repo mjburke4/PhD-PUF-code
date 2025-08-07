@@ -18,6 +18,10 @@ function [tx_symbols, rx_bits, success] = simulate_puf_csk(C, bitstream, M, L, S
     if nargin < 5
         SNR_dB = 20;
     end
+    if ischar(C) || isstring(C)
+        C = double(char(C)) - '0';
+    end
+    C = reshape(C, 1, []);
 
     % === Setup ===
     if mod(log2(M),1) ~= 0
